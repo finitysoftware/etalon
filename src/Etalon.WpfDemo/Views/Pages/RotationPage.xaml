@@ -1,0 +1,68 @@
+<UserControl x:Class="Etalon.WpfDemo.Views.Pages.RotationPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:system="clr-namespace:System;assembly=System.Runtime"
+             xmlns:controls="clr-namespace:Etalon.WpfDemo.Views.Controls">
+
+    <HeaderedContentControl Style="{StaticResource Page}" Header="Rotation"
+                            Tag="Where a hertz and a radian per second must not be mixed: the 2π between them is stated once.">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel Margin="0,0,14,16">
+
+                <controls:FormulaCard DataContext="{Binding Shaft}" Title="Shaft power"
+                                      Formula="P = τ · ω">
+                    <controls:FormulaCard.Code>
+                        <system:String xml:space="preserve">Power power = torque * angularVelocity;
+
+// torque * frequency does not compile, and
+// torque / period is refused at run time:
+// both would be 2π too small.</system:String>
+                    </controls:FormulaCard.Code>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Caption}" Text="INPUTS" />
+                        <controls:QuantityBox Label="Torque" Unit="NewtonMeters" Value="{Binding Torque}" />
+                        <controls:QuantityBox Label="Rotational speed" Unit="RevolutionsPerMinute" Value="{Binding Speed}" />
+                        <TextBlock Style="{StaticResource Caption}" Text="RESULTS" />
+                        <controls:QuantityBox Label="Shaft power" Unit="Kilowatts" Value="{Binding Power, Mode=OneWay}" IsReadOnly="True" />
+                    </StackPanel>
+                </controls:FormulaCard>
+
+                <controls:FormulaCard DataContext="{Binding Cycle}" Title="From a period"
+                                      Formula="f = 1 / T      ω = 2π / T">
+                    <controls:FormulaCard.Code>
+                        <system:String xml:space="preserve">Frequency frequency = 1 / period;
+AngularVelocity omega =
+    AngularVelocity.FromPeriod(period);
+
+// 1 / time is no operator: a Time may be a time
+// constant, and a Period says that it is not.</system:String>
+                    </controls:FormulaCard.Code>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Caption}" Text="INPUTS" />
+                        <controls:QuantityBox Label="Period" Unit="Milliseconds" Value="{Binding Period}" />
+                        <TextBlock Style="{StaticResource Caption}" Text="RESULTS" />
+                        <controls:QuantityBox Label="Frequency" Unit="Hertz" Value="{Binding Frequency, Mode=OneWay}" IsReadOnly="True" />
+                        <controls:QuantityBox Label="Angular velocity" Unit="RadiansPerSecond" Value="{Binding AngularVelocity, Mode=OneWay}" IsReadOnly="True" />
+                    </StackPanel>
+                </controls:FormulaCard>
+
+                <controls:FormulaCard DataContext="{Binding Wheel}" Title="Arc and rim velocity"
+                                      Formula="s = r · θ      v = ω · r">
+                    <controls:FormulaCard.Code>
+                        <system:String xml:space="preserve">Length arc = radius * angle;
+Velocity rim = angularVelocity * radius;</system:String>
+                    </controls:FormulaCard.Code>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Caption}" Text="INPUTS" />
+                        <controls:QuantityBox Label="Radius" Unit="Meters" Value="{Binding Radius}" />
+                        <controls:QuantityBox Label="Angle" Unit="Degrees" Value="{Binding Angle}" />
+                        <controls:QuantityBox Label="Rotational speed" Unit="RevolutionsPerMinute" Value="{Binding Speed}" />
+                        <TextBlock Style="{StaticResource Caption}" Text="RESULTS" />
+                        <controls:QuantityBox Label="Arc length" Unit="Meters" Value="{Binding Arc, Mode=OneWay}" IsReadOnly="True" />
+                        <controls:QuantityBox Label="Rim velocity" Unit="MetersPerSecond" Value="{Binding RimVelocity, Mode=OneWay}" IsReadOnly="True" />
+                    </StackPanel>
+                </controls:FormulaCard>
+            </StackPanel>
+        </ScrollViewer>
+    </HeaderedContentControl>
+</UserControl>

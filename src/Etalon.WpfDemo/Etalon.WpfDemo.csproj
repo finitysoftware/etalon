@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows7.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- The icon of the program; its window takes the same one. It is the icon of the project, kept with the others
+         in assets at the root. -->
+    <ApplicationIcon>..\..\assets\etalon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <ProjectReference Include="..\Etalon\Etalon.csproj" />
+  </ItemGroup>
+
+</Project>

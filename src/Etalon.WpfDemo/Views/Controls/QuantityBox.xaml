@@ -1,0 +1,20 @@
+<UserControl x:Class="Etalon.WpfDemo.Views.Controls.QuantityBox"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Etalon.WpfDemo.Views.Controls"
+             x:Name="Root" Focusable="False">
+    <Grid Margin="0,4">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="150" />
+            <ColumnDefinition Width="100" />
+            <ColumnDefinition Width="198" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Style="{StaticResource FieldLabel}" Text="{Binding Label, ElementName=Root}" />
+        <controls:UnitTextBox Grid.Column="1" IsReadOnly="{Binding IsReadOnly, ElementName=Root}"
+                              Value="{Binding Value, ElementName=Root}" Unit="{Binding SelectedItem.Name, ElementName=Units}" />
+        <ComboBox x:Name="Units" Grid.Column="2" Margin="8,0,0,0" DisplayMemberPath="Caption" />
+        <TextBlock Grid.Column="3" Margin="12,0,0,0" Style="{StaticResource Soft}"
+                   Text="{Binding Value, ElementName=Root, StringFormat='= {0}'}" />
+    </Grid>
+</UserControl>

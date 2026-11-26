@@ -1,0 +1,24 @@
+<Project>
+  <PropertyGroup>
+    <!-- The version of a local build. A release takes its version from the tag (scripts/Pack.ps1 -Version). -->
+    <Version>0.1.0</Version>
+    <Authors>Finity Software</Authors>
+    <Company>Finity Software</Company>
+    <Copyright>© 2026 Finity Software</Copyright>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>14.0</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- An unused using fails the build (IDE0005 in .editorconfig). The analyzer only runs in a build that writes the
+         documentation file, so every project writes one and the missing-comment warning is off. -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <Deterministic>true</Deterministic>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+    <!-- Only the library is a package; it turns this back on in its own project file. -->
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+</Project>

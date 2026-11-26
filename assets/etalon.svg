@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- The source of etalon.png, the icon of the package, and of etalon.ico at its large sizes: a ruler on a dark tile.
+       The small sizes of the .ico are drawn simpler. -->
+  <rect width="256" height="256" rx="58" fill="#2B2B2B" />
+  <g transform="translate(128 128) rotate(-45)" fill="none" stroke="#2DD4BF" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="-97" y="-38" width="194" height="76" rx="14" stroke-width="16" />
+    <path d="M-61 -30V-11M-31 -30V-3M0 -30V-11M31 -30V-3M61 -30V-11" stroke-width="12" />
+  </g>
+</svg>

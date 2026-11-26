@@ -1,0 +1,72 @@
+<UserControl x:Class="Etalon.WpfDemo.Views.Pages.ElectricityPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:system="clr-namespace:System;assembly=System.Runtime"
+             xmlns:controls="clr-namespace:Etalon.WpfDemo.Views.Controls">
+
+    <HeaderedContentControl Style="{StaticResource Page}" Header="Electricity"
+                            Tag="Ohm's law, reactance at a frequency and the time constant of an RC circuit.">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel Margin="0,0,14,16">
+
+                <controls:FormulaCard DataContext="{Binding OhmsLaw}" Title="Ohm's law"
+                                      Formula="I = V / R      P = V · I      G = 1 / R">
+                    <controls:FormulaCard.Code>
+                        <system:String xml:space="preserve">ElectricCurrent current = voltage / resistance;
+Power power = voltage * current;
+Conductance conductance = 1 / resistance;</system:String>
+                    </controls:FormulaCard.Code>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Caption}" Text="INPUTS" />
+                        <controls:QuantityBox Label="Voltage" Unit="Volts" Value="{Binding Voltage}" />
+                        <controls:QuantityBox Label="Resistance" Unit="Kiloohms" Value="{Binding Resistance}" />
+                        <TextBlock Style="{StaticResource Caption}" Text="RESULTS" />
+                        <controls:QuantityBox Label="Current" Unit="Microamperes" Value="{Binding Current, Mode=OneWay}" IsReadOnly="True" />
+                        <controls:QuantityBox Label="Power" Unit="Milliwatts" Value="{Binding Power, Mode=OneWay}" IsReadOnly="True" />
+                        <controls:QuantityBox Label="Conductance" Unit="Microsiemens" Value="{Binding Conductance, Mode=OneWay}" IsReadOnly="True" />
+                    </StackPanel>
+                </controls:FormulaCard>
+
+                <controls:FormulaCard DataContext="{Binding Reactance}" Title="Reactance at a frequency"
+                                      Formula="ω = 2π · f      X = ω · L      B = ω · C">
+                    <controls:FormulaCard.Code>
+                        <system:String xml:space="preserve">AngularVelocity omega =
+    frequency.ToAngularVelocity();
+Reactance reactance = inductance * omega;
+Susceptance susceptance = capacitance * omega;
+
+// inductance * frequency does not compile:
+// a hertz is not a radian per second.</system:String>
+                    </controls:FormulaCard.Code>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Caption}" Text="INPUTS" />
+                        <controls:QuantityBox Label="Frequency" Unit="Hertz" Value="{Binding Frequency}" />
+                        <controls:QuantityBox Label="Inductance" Unit="Millihenries" Value="{Binding Inductance}" />
+                        <controls:QuantityBox Label="Capacitance" Unit="Microfarads" Value="{Binding Capacitance}" />
+                        <TextBlock Style="{StaticResource Caption}" Text="RESULTS" />
+                        <controls:QuantityBox Label="Angular frequency" Unit="RadiansPerSecond" Value="{Binding AngularFrequency, Mode=OneWay}" IsReadOnly="True" />
+                        <controls:QuantityBox Label="Inductive reactance" Unit="Ohms" Value="{Binding InductiveReactance, Mode=OneWay}" IsReadOnly="True" />
+                        <controls:QuantityBox Label="Capacitive susceptance" Unit="Millisiemens" Value="{Binding CapacitiveSusceptance, Mode=OneWay}" IsReadOnly="True" />
+                    </StackPanel>
+                </controls:FormulaCard>
+
+                <controls:FormulaCard DataContext="{Binding RcCircuit}" Title="RC circuit"
+                                      Formula="τ = R · C      Q = C · V">
+                    <controls:FormulaCard.Code>
+                        <system:String xml:space="preserve">Time timeConstant = resistance * capacitance;
+Charge charge = capacitance * voltage;</system:String>
+                    </controls:FormulaCard.Code>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Caption}" Text="INPUTS" />
+                        <controls:QuantityBox Label="Supply voltage" Unit="Volts" Value="{Binding Supply}" />
+                        <controls:QuantityBox Label="Series resistance" Unit="Kiloohms" Value="{Binding Resistance}" />
+                        <controls:QuantityBox Label="Capacitor" Unit="Microfarads" Value="{Binding Capacitance}" />
+                        <TextBlock Style="{StaticResource Caption}" Text="RESULTS" />
+                        <controls:QuantityBox Label="Time constant" Unit="Seconds" Value="{Binding TimeConstant, Mode=OneWay}" IsReadOnly="True" />
+                        <controls:QuantityBox Label="Stored charge" Unit="Microcoulombs" Value="{Binding Charge, Mode=OneWay}" IsReadOnly="True" />
+                    </StackPanel>
+                </controls:FormulaCard>
+            </StackPanel>
+        </ScrollViewer>
+    </HeaderedContentControl>
+</UserControl>

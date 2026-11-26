@@ -1,0 +1,5 @@
+AngularVelocity * Charge / Frequency / Charge * Frequency -> Frequency
+AngularVelocity * Volume / Frequency / Volume * Frequency -> Frequency
+Frequency * Charge * MagneticFlux / Charge / MagneticFlux -> AngularVelocity
+Frequency * Charge / AngularVelocity / Charge * AngularVelocity -> AngularVelocity
+Frequency * Volume / AngularVelocity / Volume * AngularVelocity -> AngularVelocity

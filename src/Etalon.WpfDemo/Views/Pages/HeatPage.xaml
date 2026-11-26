@@ -1,0 +1,52 @@
+<UserControl x:Class="Etalon.WpfDemo.Views.Pages.HeatPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:system="clr-namespace:System;assembly=System.Runtime"
+             xmlns:controls="clr-namespace:Etalon.WpfDemo.Views.Controls">
+
+    <HeaderedContentControl Style="{StaticResource Page}" Header="Heat"
+                            Tag="A temperature is a point on a scale and a difference is an amount: the types keep them apart.">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel Margin="0,0,14,16">
+
+                <controls:FormulaCard DataContext="{Binding Warming}" Title="Temperature and its difference"
+                                      Formula="ΔT = T₂ − T₁">
+                    <controls:FormulaCard.Code>
+                        <system:String xml:space="preserve">TemperatureDifference rise = final - initial;
+
+// final + initial does not compile:
+// 20 °C + 80 °C is not 100 °C. Show the rise
+// in Δ°F: a difference has no offset.</system:String>
+                    </controls:FormulaCard.Code>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Caption}" Text="INPUTS" />
+                        <controls:QuantityBox Label="Initial temperature" Unit="DegreesCelsius" Value="{Binding Initial}" />
+                        <controls:QuantityBox Label="Final temperature" Unit="DegreesCelsius" Value="{Binding Final}" />
+                        <TextBlock Style="{StaticResource Caption}" Text="RESULTS" />
+                        <controls:QuantityBox Label="Rise" Unit="DegreesCelsius" Value="{Binding Rise, Mode=OneWay}" IsReadOnly="True" />
+                    </StackPanel>
+                </controls:FormulaCard>
+
+                <controls:FormulaCard DataContext="{Binding Heating}" Title="Heating"
+                                      Formula="C = m · c      Q = C · ΔT      P = Q / t">
+                    <controls:FormulaCard.Code>
+                        <system:String xml:space="preserve">HeatCapacity capacity = mass * specificHeat;
+Heat heat = capacity * rise;
+Power power = heat / duration;</system:String>
+                    </controls:FormulaCard.Code>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Caption}" Text="INPUTS" />
+                        <controls:QuantityBox Label="Mass" Unit="Kilograms" Value="{Binding Mass}" />
+                        <controls:QuantityBox Label="Specific heat" Unit="JoulesPerKilogramKelvin" Value="{Binding SpecificHeat}" />
+                        <controls:QuantityBox Label="Temperature rise" Unit="DegreesCelsius" Value="{Binding Rise}" />
+                        <controls:QuantityBox Label="Heating time" Unit="Minutes" Value="{Binding Duration}" />
+                        <TextBlock Style="{StaticResource Caption}" Text="RESULTS" />
+                        <controls:QuantityBox Label="Heat capacity" Unit="JoulesPerKelvin" Value="{Binding HeatCapacity, Mode=OneWay}" IsReadOnly="True" />
+                        <controls:QuantityBox Label="Heat" Unit="Kilojoules" Value="{Binding Heat, Mode=OneWay}" IsReadOnly="True" />
+                        <controls:QuantityBox Label="Heating power" Unit="Kilowatts" Value="{Binding Power, Mode=OneWay}" IsReadOnly="True" />
+                    </StackPanel>
+                </controls:FormulaCard>
+            </StackPanel>
+        </ScrollViewer>
+    </HeaderedContentControl>
+</UserControl>

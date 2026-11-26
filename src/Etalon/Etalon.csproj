@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- The oldest runtime the package installs on. Its interfaces have static abstract members, which rules out
+         anything older than .NET 7, and .NET 8 is the oldest version still in wide use. -->
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- The library uses no reflection. Saying so lets an application that is trimmed or compiled ahead of time
+         take it without warnings, and turns the analyzers on here, so that a change that breaks it fails the build. -->
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsPackable>true</IsPackable>
+    <Description>Compile-time type-safe physical quantities for .NET. Every quantity (voltage, force, pressure, temperature and more) is its own readonly struct over a single double in SI base units, so dimensionally invalid operations do not compile and the safety costs nothing at run time. Includes unit conversions for all SI prefixes and common alternate units, and a runtime PhysicalQuantity type with full dimensional analysis.</Description>
+    <PackageTags>units;units-of-measure;physical-quantities;dimensional-analysis;si;measurement;physics</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageIcon>etalon.png</PackageIcon>
+    <PackageProjectUrl>https://github.com/finitysoftware/etalon</PackageProjectUrl>
+    <!-- The repository URL and commit are read from the git remote, and the symbol package lets a debugger step into
+         the library. The shipped code is generated at build time, so its sources are embedded in the PDB. -->
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The page of the package on nuget.org, which renders plain Markdown only: no HTML and no image by a relative
+         path. The README of the repository is the one at the root. -->
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\assets\etalon.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <!-- The generator runs while this project builds and does not ship: the package carries only the generated code. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Etalon.Generator\Etalon.Generator.csproj"
+                      OutputItemType="Analyzer" ReferenceOutputAssembly="false" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>

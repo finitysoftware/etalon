@@ -1,0 +1,70 @@
+<UserControl x:Class="Etalon.WpfDemo.Views.Pages.MechanicsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:system="clr-namespace:System;assembly=System.Runtime"
+             xmlns:controls="clr-namespace:Etalon.WpfDemo.Views.Controls">
+
+    <HeaderedContentControl Style="{StaticResource Page}" Header="Mechanics"
+                            Tag="Force and pressure, momentum and kinetic energy, work and power.">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel Margin="0,0,14,16">
+
+                <controls:FormulaCard DataContext="{Binding ForceAndPressure}" Title="Force and pressure"
+                                      Formula="F = m · a      p = F / A">
+                    <controls:FormulaCard.Code>
+                        <system:String xml:space="preserve">Force force = mass * acceleration;
+Pressure pressure = force / area;</system:String>
+                    </controls:FormulaCard.Code>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Caption}" Text="INPUTS" />
+                        <controls:QuantityBox Label="Mass" Unit="Kilograms" Value="{Binding Mass}" />
+                        <controls:QuantityBox Label="Acceleration" Unit="MetersPerSecondSquared" Value="{Binding Acceleration}" />
+                        <controls:QuantityBox Label="Area" Unit="SquareCentimeters" Value="{Binding Area}" />
+                        <TextBlock Style="{StaticResource Caption}" Text="RESULTS" />
+                        <controls:QuantityBox Label="Force" Unit="Newtons" Value="{Binding Force, Mode=OneWay}" IsReadOnly="True" />
+                        <controls:QuantityBox Label="Pressure" Unit="Kilopascals" Value="{Binding Pressure, Mode=OneWay}" IsReadOnly="True" />
+                    </StackPanel>
+                </controls:FormulaCard>
+
+                <controls:FormulaCard DataContext="{Binding Motion}" Title="Momentum and kinetic energy"
+                                      Formula="p = m · v      E = ½ · m · v²">
+                    <controls:FormulaCard.Code>
+                        <system:String xml:space="preserve">Momentum momentum = mass * velocity;
+Energy kinetic =
+    Energy.Kinetic(mass, velocity);
+
+// An operator has no place for the ½,
+// so the formula has a name.</system:String>
+                    </controls:FormulaCard.Code>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Caption}" Text="INPUTS" />
+                        <controls:QuantityBox Label="Mass" Unit="Kilograms" Value="{Binding Mass}" />
+                        <controls:QuantityBox Label="Velocity" Unit="KilometersPerHour" Value="{Binding Velocity}" />
+                        <TextBlock Style="{StaticResource Caption}" Text="RESULTS" />
+                        <controls:QuantityBox Label="Momentum" Unit="NewtonSeconds" Value="{Binding Momentum, Mode=OneWay}" IsReadOnly="True" />
+                        <controls:QuantityBox Label="Kinetic energy" Unit="Kilojoules" Value="{Binding KineticEnergy, Mode=OneWay}" IsReadOnly="True" />
+                    </StackPanel>
+                </controls:FormulaCard>
+
+                <controls:FormulaCard DataContext="{Binding WorkAndPower}" Title="Work and power"
+                                      Formula="W = F · s      P = W / t      v = s / t">
+                    <controls:FormulaCard.Code>
+                        <system:String xml:space="preserve">Work work = force * distance;
+Power power = work / duration;
+Velocity velocity = distance / duration;</system:String>
+                    </controls:FormulaCard.Code>
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Caption}" Text="INPUTS" />
+                        <controls:QuantityBox Label="Force" Unit="Newtons" Value="{Binding Force}" />
+                        <controls:QuantityBox Label="Distance" Unit="Meters" Value="{Binding Distance}" />
+                        <controls:QuantityBox Label="Duration" Unit="Seconds" Value="{Binding Duration}" />
+                        <TextBlock Style="{StaticResource Caption}" Text="RESULTS" />
+                        <controls:QuantityBox Label="Work" Unit="Kilojoules" Value="{Binding Work, Mode=OneWay}" IsReadOnly="True" />
+                        <controls:QuantityBox Label="Power" Unit="Watts" Value="{Binding Power, Mode=OneWay}" IsReadOnly="True" />
+                        <controls:QuantityBox Label="Average velocity" Unit="MetersPerSecond" Value="{Binding Velocity, Mode=OneWay}" IsReadOnly="True" />
+                    </StackPanel>
+                </controls:FormulaCard>
+            </StackPanel>
+        </ScrollViewer>
+    </HeaderedContentControl>
+</UserControl>

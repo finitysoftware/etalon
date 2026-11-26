@@ -1,0 +1,42 @@
+name: Build, test and pack
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # The solution holds a WPF demo, so it builds on Windows only.
+  build-test-pack:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+          # The library's tests also run on the oldest runtime it supports.
+          dotnet-version: 8.0.x
+      - name: Restore locked dependencies
+        run: dotnet restore Etalon.sln --locked-mode
+      - name: Build
+        run: dotnet build Etalon.sln -c Release --no-restore
+      - name: Tests
+        run: dotnet test Etalon.sln -c Release --no-build --logger trx --results-directory artifacts/test-results
+      - name: Pack
+        shell: pwsh
+        run: ./scripts/Pack.ps1
+      - name: Preserve the package and test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: etalon-ci
+          if-no-files-found: error
+          path: |
+            artifacts/packages/
+            artifacts/test-results/
