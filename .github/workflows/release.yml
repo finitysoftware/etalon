@@ -73,6 +73,8 @@ jobs:
     needs: package
     permissions:
       contents: write
+      # Lets GitHub issue the short-lived token that nuget.org exchanges for a key.
+      id-token: write
     env:
       VERSION: ${{ needs.package.outputs.version }}
     steps:
@@ -81,9 +83,18 @@ jobs:
           name: etalon-${{ needs.package.outputs.version }}
           path: packages
 
+      # No key is stored. nuget.org checks the token against the trusted publishing policy of the account, which
+      # names this repository and this workflow file, and returns a key that lasts an hour. NUGET_USER is the user
+      # name on nuget.org, not an email address.
+      - name: Sign in to nuget.org
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
       - name: Push to nuget.org
         env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
         run: dotnet nuget push "packages/Etalon.$VERSION.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json
 
       - name: Create the GitHub release
